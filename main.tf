@@ -23,6 +23,7 @@ resource "proxmox_virtual_environment_vm" "k8s" {
 
   name      = each.key
   node_name = var.proxmox_node
+  pool_id   = "homelab-k8s"
 
   cpu {
     cores = each.value.cores
