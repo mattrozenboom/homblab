@@ -1,4 +1,4 @@
-resource "proxmox_virtual_environment_download_file" "ubuntu" {
+resource "proxmox_download_file" "ubuntu" {
   content_type = "import"
   datastore_id = "local"
   node_name    = var.proxmox_node
@@ -36,7 +36,7 @@ resource "proxmox_virtual_environment_vm" "k8s" {
 
   disk {
     datastore_id = "local-lvm"
-    import_from  = proxmox_virtual_environment_download_file.ubuntu.id
+    import_from  = proxmox_download_file.ubuntu.id
     interface    = "virtio0"
     size         = each.value.disk
     discard      = "on"
