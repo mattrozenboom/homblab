@@ -12,7 +12,7 @@ resource "proxmox_virtual_environment_download_file" "ubuntu" {
 
 
 resource "proxmox_virtual_environment_vm" "k8s" {
-  description = "Kubernetes node managed by Terraform"
+   description = "Kubernetes node managed by Terraform"
   tags        = ["terraform", "kubernetes"]
 
   started         = true
@@ -41,7 +41,7 @@ resource "proxmox_virtual_environment_vm" "k8s" {
     size         = each.value.disk
     discard      = "on"
   }
-
+ 
   network_device {
     bridge = "vmbr0"
     model  = "virtio"
@@ -60,7 +60,7 @@ resource "proxmox_virtual_environment_vm" "k8s" {
       username = "ubuntu"
       keys     = [var.ssh_public_key]
     }
-
+  
   }
   agent {
     enabled = false
