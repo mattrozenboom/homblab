@@ -1,0 +1,24 @@
+# Terraform generated files
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+crash.*.log
+
+# Local configuration
+*.tfvars
+*.tfvars.json
+.env
+.env.*
+
+# Credentials and private keys
+*.pem
+*.key
+id_ed25519
+id_rsa
+kubeconfig*
+
+# IDE configuration
+.vscode/
+.idea/
