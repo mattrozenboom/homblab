@@ -1,0 +1,42 @@
+---
+- name: Install Calico networking
+  hosts: control_plane
+  become: true
+
+  vars:
+    calico_version: "v3.33.1"
+
+  tasks:
+    - name: Install Calico CRDs and operator
+      ansible.builtin.command:
+        argv:
+          - kubectl
+          - "--kubeconfig=/etc/kubernetes/admin.conf"
+          - apply
+          - "--server-side"
+          - "-f"
+          - "https://raw.githubusercontent.com/projectcalico/calico/{{ calico_version }}/manifests/{{ item }}"
+      loop:
+        - v3_projectcalico_org.yaml
+        - tigera-operator.yaml
+
+    - name: Wait for Calico installation CRD
+      ansible.builtin.command:
+        argv:
+          - kubectl
+          - "--kubeconfig=/etc/kubernetes/admin.conf"
+          - wait
+          - "--for=condition=Established"
+          - crd/installations.operator.tigera.io
+          - "--timeout=120s"
+      changed_when: false
+    - name: Apply Calico installation configuration
+      ansible.builtin.command:
+        argv:
+          - kubectl
+          - "--kubeconfig=/etc/kubernetes/admin.conf"
+          - apply
+          - "--server-side"
+          - "-f"
+          - "-"
+        stdin: "{{ lookup('ansible.builtin.file', playbook_dir + '/calico-installation.yml') }}"
